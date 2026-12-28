@@ -1,1 +1,1 @@
-<resources><string name="description">Hiện bảng thử nổi và mô phỏng thao tác chạm khi bạn bấm A, B hoặc C. Chỉ lưu tọa độ trên máy.</string></resources>
+<resources><string name="description">Bảng nổi điều khiển farm, thử A/B/C và lưu tọa độ. Start chạy liên tục cho đến khi tạm dừng hoặc dừng. Không đọc nội dung màn hình.</string></resources>
