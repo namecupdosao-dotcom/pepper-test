@@ -8,7 +8,7 @@ import android.widget.*
 import android.content.res.Configuration
 
 class TouchService : AccessibilityService() {
-    private val wm by lazy { getSystemService(WindowManager::class.java) }
+    private val wm by lazy { requireNotNull(getSystemService(WindowManager::class.java)) }
     private val prefs by lazy { getSharedPreferences("points", MODE_PRIVATE) }
     private val probe = Probe(this)
     private lateinit var status: TextView
