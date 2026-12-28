@@ -1,7 +1,10 @@
 name: Pepper APK
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: pepper-latest
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -52,3 +55,13 @@ jobs:
           name: PepperTest-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish latest APK
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Pepper Test - Latest APK
+          body: "Debug APK from commit ${{ github.sha }}"
+          files: app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
+          overwrite_files: true
